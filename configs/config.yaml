@@ -1,0 +1,39 @@
+
+seed: 42
+env:
+  max_steps: 50
+  initial_metrics:
+    WNS: -0.30
+    TNS: -120.0
+    power_mw: 150.0
+    congestion_pct: 10.0
+  noise_scale: 0.02
+  normalization:
+    WNS: 0.5
+    TNS: 200.0
+    power_mw: 200.0
+    congestion_pct: 20.0
+  objective_weights:
+    WNS: 0.4
+    TNS: 0.2
+    power_mw: 0.2
+    congestion_pct: 0.2
+
+agent:
+  algo: PPO
+  gamma: 0.99
+  lam: 0.95
+  clip_ratio: 0.2
+  pi_lr: 3e-4
+  vf_lr: 1e-3
+  train_iters: 60
+  steps_per_iter: 2048
+  minibatch_size: 256
+  target_kl: 0.015
+  value_coef: 0.5
+  entropy_coef: 0.01
+
+experiment:
+  project_name: rl-physical-design
+  save_dir: results/trained_models
+  report_dir: results/reports

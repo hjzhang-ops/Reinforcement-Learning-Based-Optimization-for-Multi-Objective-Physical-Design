@@ -1,0 +1,1 @@
+Place your netlists or synthetic graphs here. The simulator does not require these files, but real flows will.
